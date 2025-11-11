@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlmodel
+pydantic
+boto3
+python-dotenv
+streamlit
+jinja2
+pytest
+email-validator
+requests
+
+python-multipart
