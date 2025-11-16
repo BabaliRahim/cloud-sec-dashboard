@@ -8,7 +8,7 @@ from . import db
 from .deps import get_current_user, authenticate_user, create_access_token, hash_password
 from .services import findings, alerts
 from .models import User
-
+# Initialize the database and create a demo user if not exists
 @asynccontextmanager
 async def lifespan(app):
     db.init_db()
@@ -21,8 +21,7 @@ async def lifespan(app):
             s.add(u)
             s.commit()
     yield
-    # shutdown zamanı istəsən təmizləmə yaza bilərsən
-
+# Create FastAPI app with CORS middleware and lifespan event handler
 app = FastAPI(title="Cloud Security Dashboard API", lifespan=lifespan)
 
 app.add_middleware(

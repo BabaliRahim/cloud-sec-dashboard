@@ -6,9 +6,6 @@ API_BASE = "http://127.0.0.1:8000"
 st.set_page_config(page_title="Cloud Security Dashboard", layout="wide")
 st.title("☁️ Cloud Security Dashboard")
 
-# =======================
-# Session helpers
-# =======================
 if "token" not in st.session_state:
     st.session_state.token = None
 if "auth_error" not in st.session_state:
@@ -19,9 +16,6 @@ def auth_headers():
         return {"Authorization": f"Bearer {st.session_state.token}"}
     return {}
 
-# =======================
-# Auth panel (left column)
-# =======================
 with st.sidebar:
     st.header("🔐 Authentication")
 
@@ -58,18 +52,15 @@ with st.sidebar:
 
 st.divider()
 
-# 🔄 Refresh button
+# Refresh button
 top_cols = st.columns([1, 8])
 with top_cols[0]:
     if st.button("🔄 Refresh data"):
         st.rerun()
 
-# =======================
-# Tabs
-# =======================
+# Tabs for Findings and Alerts
 tabs = st.tabs(["Findings", "Alerts"])
 
-# ===== Findings =====
 with tabs[0]:
     st.subheader("Security Findings")
     if not st.session_state.token:
@@ -117,7 +108,6 @@ with tabs[0]:
         except Exception as e:
             st.error(f"API error: {e}")
 
-# ===== Alerts =====
 with tabs[1]:
     st.subheader("Alerts")
     if not st.session_state.token:
