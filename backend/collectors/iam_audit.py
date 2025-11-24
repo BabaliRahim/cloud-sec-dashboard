@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from typing import List, Dict
 from ..aws_clients import get_client
 from .rules import RULES
-
+# pylint: show thhis-file-broad-except
 def root_mfa_enabled() -> bool:
     iam = get_client("iam")
     summary = iam.get_account_summary().get("SummaryMap", {})

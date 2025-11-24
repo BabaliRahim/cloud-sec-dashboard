@@ -1,6 +1,6 @@
 from typing import List, Dict
 from ..aws_clients import get_client
-
+# pylint: disable=broad-except
 def list_console_logins(max_results: int = 50) -> List[Dict]:
     ct = get_client("cloudtrail")
     out: List[Dict] = []

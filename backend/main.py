@@ -9,6 +9,8 @@ from .deps import get_current_user, authenticate_user, create_access_token, hash
 from .services import findings, alerts
 from .models import User
 # Initialize the database and create a demo user if not exists
+
+
 @asynccontextmanager
 async def lifespan(app):
     db.init_db()
@@ -32,21 +34,26 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.post("/auth/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends()):
     user = authenticate_user(form_data.username, form_data.password)
     if not user:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Incorrect username or password")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
+                            detail="Incorrect username or password")
     token = create_access_token({"sub": user.username})
     return {"access_token": token, "token_type": "bearer"}
+
 
 @app.get("/")
 def root():
     return {"message": "CloudSec API running"}
 
+
 @app.get("/findings")
 def get_findings(user=Depends(get_current_user)):
     return findings.get_all()
+
 
 @app.get("/alerts")
 def get_alerts(user=Depends(get_current_user)):
