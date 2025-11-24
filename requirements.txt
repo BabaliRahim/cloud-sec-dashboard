@@ -9,5 +9,4 @@ jinja2
 pytest
 email-validator
 requests
-
 python-multipart
